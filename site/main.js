@@ -177,11 +177,16 @@ const POSES = {
   draw: (thumb) => pose([0], thumb),
   colour: (thumb) => pose([0, 3], thumb),
   erase: () => pose([0, 1, 2, 3], 1),
+  // The skywriting hand in the hero uses its middle finger.
+  skywrite: (thumb) => pose([1], thumb),
+  skycolour: (thumb) => pose([1, 3], thumb),
 };
 
 class Hand {
-  constructor() {
-    this.points = POSES.draw(0.35);
+  /** tip is the landmark that draws: 8 for the index finger, 12 for the middle one. */
+  constructor(start = POSES.draw, tip = 8) {
+    this.points = start(0.35);
+    this.tip = tip;
     this.tilt = 0;
   }
 
@@ -193,10 +198,10 @@ class Hand {
     });
   }
 
-  /** Draw with the index fingertip at x, y. */
+  /** Draw with the drawing fingertip at x, y. */
   draw(ctx, x, y, scale, colour) {
     const pts = this.points;
-    const [tx, ty] = pts[8];
+    const [tx, ty] = pts[this.tip];
     const line = (...ids) => {
       ctx.beginPath();
       ids.forEach((i) => ctx.lineTo(pts[i][0], pts[i][1]));
@@ -231,9 +236,9 @@ class Hand {
     line(0, 1);
     line(0, 5, 9, 13, 17, 0);
     pts.forEach(([px, py], i) => {
-      ctx.fillStyle = i === 8 ? colour : "#14235c";
+      ctx.fillStyle = i === this.tip ? colour : "#14235c";
       ctx.beginPath();
-      ctx.arc(px, py, i === 8 ? 0.055 : 0.028, 0, 7);
+      ctx.arc(px, py, i === this.tip ? 0.055 : 0.028, 0, 7);
       ctx.fill();
     });
     ctx.restore();
@@ -269,7 +274,7 @@ function startSmoke() {
   const LIFE = 13;
   const WRITE = 6;
 
-  const hand = new Hand();
+  const hand = new Hand(POSES.skywrite, 12);
   let ctx, width, height, scale, left, top;
   let trail = [];
   let tip = null;
@@ -361,11 +366,11 @@ function startSmoke() {
   hero.addEventListener("pointercancel", release);
   hero.addEventListener("click", () => {
     colour = (colour + 1) % colours.length;
-    hand.points = POSES.colour(0.35);
+    hand.points = POSES.skycolour(0.35);
   });
 
   whileVisible(hero, (dt) => {
-    hand.ease(POSES.draw(0.35), 0.06);
+    hand.ease(POSES.skywrite(0.35), 0.06);
     idle += dt;
     if (idle > 4) release();
     if (pointer) {
