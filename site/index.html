@@ -3,14 +3,267 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My website</title>
-  <meta name="description" content="A personal website, coming soon.">
+  <title>BinaryBard: drawing in the air, building things that fly</title>
+  <meta name="description" content="BinaryBard makes a camera app that lets you draw with your finger, and Skyengineer, a Minecraft modpack about flying machines.">
+  <meta name="theme-color" content="#14235c">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <header class="hero" id="hero">
+    <canvas id="smoke" aria-hidden="true"></canvas>
+    <div class="hero-text">
+      <h1>BinaryBard</h1>
+      <p class="lead">I write code that lets you draw in the air, and I build Minecraft worlds full of machines that fly.</p>
+      <p class="hint" id="hint" hidden>Move across the sky to write in it. Click or tap to change colour.</p>
+    </div>
+  </header>
+
   <main>
-    <h1>It works!</h1>
-    <p>This is a test page. My personal website is coming soon.</p>
+    <section class="draw" aria-labelledby="draw-title">
+      <div class="copy">
+        <h2 id="draw-title">Your finger is the brush</h2>
+        <p>Cam-drawer is a Python script that watches your hand through the webcam. MediaPipe finds 21 points on it, OpenCV shows the picture, and my code works out which fingers are up.</p>
+        <p>Here is the same idea with your pointer in place of the camera. Pick a gesture and move over the board.</p>
+        <p><a href="https://github.com/BinaryBard2010/Cam-drawer">See Cam-drawer on GitHub</a></p>
+      </div>
+      <div class="board">
+        <canvas id="board" tabindex="0" role="img" aria-label="Drawing board. Move the pointer, or use the arrow keys, to move the hand."></canvas>
+        <div class="controls" id="controls" hidden>
+          <button type="button" data-pose="draw" aria-pressed="true">Index up<span>Draw</span></button>
+          <button type="button" data-pose="colour">Little finger up<span>Next colour</span></button>
+          <button type="button" data-pose="erase" aria-pressed="false">Five fingers up<span>Erase</span></button>
+          <label>Thumb<input type="range" id="thumb" min="0" max="100" value="35"><span>Brush size</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section class="ship" aria-labelledby="ship-title">
+      <div class="copy">
+        <h2 id="ship-title">171 mods, one airship</h2>
+        <p>Skyengineer is my Minecraft modpack, built around Create and Create Aeronautics: gears, engines and contraptions that leave the ground. It runs on Minecraft 1.21.1 with NeoForge, and I manage it with packwiz.</p>
+        <p>Every crate in this balloon is one mod in the pack. <span class="key">The 53 brass ones</span> have Create in their name.</p>
+      </div>
+      <div class="airship" aria-hidden="true">
+        <div class="envelope" id="envelope"></div>
+        <svg class="gondola" viewBox="0 0 600 210">
+          <g class="ropes"><path d="M90 0 170 96M230 0 235 96M370 0 365 96M510 0 430 96"/></g>
+          <path class="hull" d="M140 96H460L436 158Q432 168 420 168H190Q176 168 170 158Z"/>
+          <path class="rail" d="M140 96H460"/>
+          <g class="windows"><circle cx="330" cy="130" r="13"/><circle cx="372" cy="130" r="13"/><circle cx="414" cy="130" r="13"/></g>
+          <g class="gear" style="--o:215px 130px"><circle cx="215" cy="130" r="19"/><path d="M215 104V156M189 130H241M196.6 111.6 233.4 148.400M233.4 111.6 196.6 148.4"/></g>
+          <g class="gear back" style="--o:264px 138px"><circle cx="264" cy="138" r="13"/><path d="M264 119V157M245 138H283M250.6 124.6 277.4 151.400M277.4 124.6 250.6 151.4"/></g>
+          <path class="shaft" d="M156 130H104"/>
+          <g class="prop"><ellipse cx="104" cy="104" rx="7" ry="27"/><ellipse cx="104" cy="156" rx="7" ry="27"/></g>
+          <circle class="hub" cx="104" cy="130" r="7"/>
+        </svg>
+        <p class="crate-name" id="crate-name"></p>
+      </div>
+      <div class="under">
+        <details>
+          <summary>Read the full mod list</summary>
+          <ul id="mods">
+            <li>[EMF] Entity Model Features [Fabric &amp; Forge]</li>
+            <li>[ETF] Entity Texture Features - [Fabric &amp; Forge]</li>
+            <li>[NTGL] NukaTeam's Gun Lib</li>
+            <li>A Good Place</li>
+            <li>AA4 Atlas</li>
+            <li>Absolute Kinematics | Create Aeronautics</li>
+            <li>Advancement Plaques</li>
+            <li>Aeronautics: simulated copycats</li>
+            <li>AIO - String my wool</li>
+            <li>AmbientSounds</li>
+            <li>Antique Atlas 4</li>
+            <li>AppleSkin</li>
+            <li>Architectury API</li>
+            <li>Azimuth API</li>
+            <li>BadOptimizations</li>
+            <li>Better Advancements</li>
+            <li>BetterF3</li>
+            <li>Building Wands</li>
+            <li>Camera Overhaul</li>
+            <li>CBC: Compact Mount</li>
+            <li>Chat Animation [Smooth Chat]</li>
+            <li>Chat Heads</li>
+            <li>Chunky</li>
+            <li>Client Sort</li>
+            <li>Climbable Ropes for Create Aeronautics</li>
+            <li>Cloth Config API</li>
+            <li>Clumps</li>
+            <li>Comforts</li>
+            <li>Concurrent Chunk Management Engine (NeoForge)</li>
+            <li>Controlling</li>
+            <li>CoroUtil</li>
+            <li>Create</li>
+            <li>Create Aeronautics</li>
+            <li>Create Aeronautics: Gadgets &amp; Gizmos</li>
+            <li>Create Aeronautics: Throwable Rope Connector</li>
+            <li>Create Aeronautics: Transmission &amp; Linkage</li>
+            <li>Create Big Cannons</li>
+            <li>Create Big Cannons: Advanced Technologies</li>
+            <li>Create Cosmonautics</li>
+            <li>Create Mechanical Extruder</li>
+            <li>Create Missiles</li>
+            <li>Create More: Linked Remote</li>
+            <li>Create More: Package Couriers</li>
+            <li>Create Nuclear</li>
+            <li>Create Propulsion: Simulated</li>
+            <li>Create: AeroWarptics</li>
+            <li>Create: Aeroworks</li>
+            <li>Create: Assembly Animations</li>
+            <li>Create: Bits 'n' Bobs</li>
+            <li>Create: Blocks &amp; Bogies</li>
+            <li>Create: Coasters Simulated</li>
+            <li>Create: Connected</li>
+            <li>Create: Copycats+</li>
+            <li>Create: CopycatWheels</li>
+            <li>Create: Deployer API</li>
+            <li>Create: Diesel Generators</li>
+            <li>Create: Dragons Plus</li>
+            <li>Create: Dreams &amp; Desires</li>
+            <li>Create: Enchantment Industry</li>
+            <li>Create: Escalated</li>
+            <li>Create: Extra Gauges</li>
+            <li>Create: Extra Recipes</li>
+            <li>Create: Gunsmithing</li>
+            <li>Create: Gunsmithing Break Framed Glass (Trap)Doors</li>
+            <li>Create: Hypertubes</li>
+            <li>Create: Interiors</li>
+            <li>Create: Item Drawers</li>
+            <li>Create: LazyTick</li>
+            <li>Create: Linear Bearing</li>
+            <li>Create: Liquid Fuel</li>
+            <li>Create: Misc and Things</li>
+            <li>Create: Mob Spawners</li>
+            <li>Create: Mobile Packages</li>
+            <li>Create: Northstar - Redux</li>
+            <li>Create: Pocket Sized</li>
+            <li>Create: Power Grid</li>
+            <li>Create: Power Loader</li>
+            <li>Create: Radars</li>
+            <li>Create: The Air War</li>
+            <li>Create: Transmission!</li>
+            <li>Create: Tweaked Controllers</li>
+            <li>CreativeCore</li>
+            <li>Curios API</li>
+            <li>Distant Horizons</li>
+            <li>Dynamic FPS</li>
+            <li>EMF Compat: Core</li>
+            <li>EMI</li>
+            <li>EMI Addon: Extra Mod Integrations</li>
+            <li>EMI Compat</li>
+            <li>EMI Enchanting</li>
+            <li>EMI Loot</li>
+            <li>EMI Ores</li>
+            <li>EMI Recipe Sharing (EMIRS)</li>
+            <li>EMI++</li>
+            <li>EMI: Create Schematics</li>
+            <li>Ender Dragon Fight Remastered</li>
+            <li>Entity Culling</li>
+            <li>Exposure</li>
+            <li>Exposure: Polaroid</li>
+            <li>FerriteCore</li>
+            <li>FootprintParticle</li>
+            <li>Forgified Fabric API</li>
+            <li>Fzzy Config</li>
+            <li>Geckolib</li>
+            <li>Genshin Instruments</li>
+            <li>Iceberg</li>
+            <li>ImmediatelyFast</li>
+            <li>Immersive Paintings</li>
+            <li>Interactive Foliage</li>
+            <li>Inventory Interactions</li>
+            <li>Inventory Particles</li>
+            <li>Jade Addons (Neo/Forge)</li>
+            <li>Jade Sable Compat</li>
+            <li>Jade 🔍</li>
+            <li>Just Enough Items (JEI)</li>
+            <li>Just Zoom</li>
+            <li>Konkrete</li>
+            <li>Kotlin for Forge</li>
+            <li>LambDynamicLights - Dynamic Lights</li>
+            <li>Linear Bearings Fix</li>
+            <li>Lithostitched</li>
+            <li>Mace's Origins</li>
+            <li>McQoy</li>
+            <li>Mechanicals Lib</li>
+            <li>MezzConfig</li>
+            <li>ModernFix</li>
+            <li>More Culling</li>
+            <li>MossyLib</li>
+            <li>Mouse Tweaks</li>
+            <li>Nature's Compass</li>
+            <li>Necronomicon API</li>
+            <li>Particle Rain</li>
+            <li>Pehkui</li>
+            <li>Ping Wheel</li>
+            <li>playerAnimator</li>
+            <li>Polymorph</li>
+            <li>Presence Footsteps (NeoForge)</li>
+            <li>Ragdoll Reactions</li>
+            <li>Relics</li>
+            <li>Resource Pack Overrides</li>
+            <li>Ritchie's Projectile Library</li>
+            <li>Sable</li>
+            <li>Sable Power Loader Compat</li>
+            <li>Sable Touys</li>
+            <li>Sable: Ragdoll Corpse</li>
+            <li>Sable: Ragdolls</li>
+            <li>Seamless Sleep</li>
+            <li>Searchables</li>
+            <li>ShatterLib | OctoLib</li>
+            <li>Simple Rich Discord Presence</li>
+            <li>Sinytra Connector</li>
+            <li>Sodium</li>
+            <li>Sodium Extra</li>
+            <li>Sophisticated Backpacks</li>
+            <li>Sophisticated Core</li>
+            <li>Sound Physics Remastered</li>
+            <li>spark</li>
+            <li>Spatial GUI</li>
+            <li>Strut Your Stuff (Struts)</li>
+            <li>Studious Keybinds</li>
+            <li>SuperMartijn642's Config Lib</li>
+            <li>SuperMartijn642's Core Lib</li>
+            <li>Surveyor Map Framework</li>
+            <li>SWAY API</li>
+            <li>Terralith</li>
+            <li>Touch'n Motion</li>
+            <li>Trash Cans</li>
+            <li>What Are They Up To (Watut)</li>
+            <li>YetAnotherConfigLib (YACL)</li>
+            <li>YUNG's API</li>
+            <li>YUNG's Better End Island</li>
+          </ul>
+        </details>
+        <p><a href="https://github.com/BinaryBard2010/skyengineer">See Skyengineer on GitHub</a></p>
+      </div>
+    </section>
+
+    <section class="log" aria-labelledby="log-title">
+      <h2 id="log-title">It doesn’t always fly first time</h2>
+      <p>I try things on a test branch, see what breaks, and only then merge. These are real lines from my commit history.</p>
+      <ol>
+        <li><time datetime="2026-02-20">20 Feb 2026</time><q>added a color-changing system but change way too fast and need to be fixed</q><span>Cam-drawer. The next commit fixed it.</span></li>
+        <li><time datetime="2026-11-17">17 Nov 2026</time><q>changed coasters simulated version to avoid crash</q><span>Skyengineer</span></li>
+        <li><time datetime="2026-11-28">28 Nov 2026</time><q>removed create bionics that crashed the server loading a client only class</q><span>Skyengineer. It had been added earlier the same day.</span></li>
+      </ol>
+    </section>
   </main>
+
+  <footer class="ground">
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path class="far" d="M0 220V90H80V70H160V50H280V70H360V100H480V120H600V100H680V80H760V60H900V80H960V110H1080V90H1160V60H1240V40H1340V60H1440V220Z"/>
+      <path class="near" d="M0 220V150H120V130H200V150H320V170H520V150H600V130H720V150H840V180H1000V160H1120V140H1280V160H1360V140H1440V220Z"/>
+    </svg>
+    <div class="ground-text">
+      <h2>Landed</h2>
+      <p>My public projects are on GitHub. Take it apart, try it, tell me what broke.</p>
+      <p><a class="big-link" href="https://github.com/BinaryBard2010">github.com/BinaryBard2010</a></p>
+    </div>
+  </footer>
 </body>
 </html>

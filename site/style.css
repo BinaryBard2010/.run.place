@@ -1,22 +1,433 @@
+@font-face {
+  font-family: Anybody;
+  src: url(fonts/anybody.woff2) format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Atkinson;
+  src: url(fonts/atkinson.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  --night: #14235c;
+  --deep: #0c1640;
+  --cloud: #f1f4ff;
+  --mist: #ced8f7;
+  --brass: #f2b84b;
+  --coral: #ff7a5c;
+  --earth: #1b1730;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  /* Lines full-width blocks up with the centred sections on wide screens. */
+  --edge: max(var(--gutter), calc((100vw - 90rem) / 2 + var(--gutter)));
+}
+
+* {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  font: 1.125rem/1.6 system-ui, sans-serif;
+  color: var(--cloud);
+  background: linear-gradient(#0d1b4c, #2c4f95 60%, #c9705f) no-repeat var(--night);
+  font: 1.125rem/1.6 Atkinson, system-ui, sans-serif;
+  overflow-x: clip;
 }
 
-main {
-  max-width: 36rem;
-  padding: 1.5rem;
+h1,
+h2 {
+  margin: 0;
+  font-family: Anybody, system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2rem, 4.6vw, 3.75rem);
+  font-weight: 800;
+  font-stretch: 115%;
+  line-height: 1.05;
+}
+
+p {
+  margin: 1.25rem 0 0;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--brass);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 2px;
+}
+
+a:hover {
+  color: var(--cloud);
+}
+
+:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 4px;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--gutter) var(--edge);
+  touch-action: pan-y;
+}
+
+#smoke {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero-text {
+  position: relative;
+  width: 100%;
+  pointer-events: none;
 }
 
 h1 {
+  font-size: min(11.6vw, 32vh, 10.3rem);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-left: -0.04em;
+  animation: inflate 1.4s cubic-bezier(0.2, 0.9, 0.2, 1) both;
+}
+
+@keyframes inflate {
+  from {
+    font-stretch: 50%;
+    font-weight: 300;
+  }
+}
+
+.lead {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1.4;
+}
+
+.hint {
+  color: var(--mist);
+  font-size: 1rem;
+}
+
+/* Sections */
+
+section {
+  padding: clamp(5rem, 12vw, 10rem) var(--gutter);
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.draw {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.board {
+  background: var(--deep);
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+
+#board {
+  display: block;
+  width: 100%;
+  height: clamp(20rem, 52vh, 32rem);
+  background: #e9edfb;
+  cursor: none;
+  touch-action: none;
+}
+
+#board:focus-visible {
+  outline-offset: -4px;
+  outline-color: var(--night);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.controls[hidden] {
+  display: none;
+}
+
+.controls button,
+.controls label {
+  min-height: 4.5rem;
+  padding: 0.75rem 1rem;
+  border: 0;
+  background: none;
+  color: var(--cloud);
+  font: 600 1rem/1.3 Atkinson, system-ui, sans-serif;
+  text-align: left;
+}
+
+.controls button {
+  cursor: pointer;
+}
+
+.controls button:hover {
+  background: #22336f;
+}
+
+.controls button:focus-visible {
+  outline-offset: -4px;
+}
+
+.controls button[aria-pressed="true"] {
+  background: var(--brass);
+  color: var(--deep);
+}
+
+.controls span {
+  display: block;
+  font-weight: 400;
+}
+
+.controls input {
+  display: block;
+  width: 100%;
+  margin: 0.2rem 0;
+  accent-color: var(--brass);
+}
+
+/* Airship */
+
+.ship .copy {
+  max-width: 44rem;
+}
+
+.key {
+  color: var(--brass);
+}
+
+.airship {
+  width: min(100%, 62rem);
+  margin: 3.5rem auto 0;
+  animation: bob 7s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from { transform: translateY(-10px) rotate(-0.8deg); }
+  to { transform: translateY(10px) rotate(0.8deg); }
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+.crate {
+  width: calc(100% / 23);
+  aspect-ratio: 1;
+  padding: 1.5px;
+  transition: transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1), opacity 0.5s;
+  transition-delay: var(--d);
+}
+
+.crate::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 18%;
+  background: var(--mist);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.crate.create::before {
+  background: var(--brass);
+}
+
+.crate.on::before {
+  background: var(--coral);
+  transform: scale(1.35);
+}
+
+.waiting .crate {
+  opacity: 0;
+  transform: translate(var(--x), var(--y)) rotate(var(--r));
+}
+
+.crate-name {
+  max-width: none;
+  min-height: 1.6em;
   margin: 0;
-  font-size: 2.5rem;
-  line-height: 1.2;
+  text-align: center;
+  font-weight: 700;
+}
+
+.gondola {
+  display: block;
+  width: 62%;
+  margin: 0 auto;
+}
+
+.ropes path {
+  stroke: var(--mist);
+  stroke-width: 2;
+}
+
+.hull { fill: #7a3f35; }
+.rail { stroke: var(--brass); stroke-width: 9; stroke-linecap: round; }
+.windows circle { fill: #ffe2a3; stroke: var(--brass); stroke-width: 4; }
+.gear circle { fill: none; stroke: var(--brass); stroke-width: 7; }
+.gear path { stroke: var(--brass); stroke-width: 6; }
+.shaft { stroke: var(--mist); stroke-width: 6; }
+.prop { fill: var(--cloud); transform-origin: 104px 130px; animation: prop 0.5s linear infinite; }
+.hub { fill: var(--brass); }
+
+.gear {
+  transform-origin: var(--o);
+  animation: turn 8s linear infinite;
+}
+
+.gear.back {
+  animation-duration: 5.5s;
+  animation-direction: reverse;
+}
+
+@keyframes turn {
+  to { transform: rotate(360deg); }
+}
+
+/* Seen side-on, a turning propeller looks like it shrinks and grows. */
+@keyframes prop {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(-1); }
+}
+
+.under {
+  margin-top: 3rem;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.5rem 0;
+}
+
+#mods {
+  columns: 16rem;
+  margin: 1rem 0 0;
+  padding: 1.5rem 1.5rem 1.5rem 2.5rem;
+  border-radius: 1.25rem;
+  background: var(--deep);
+  font-size: 1rem;
+}
+
+#mods li {
+  break-inside: avoid;
+}
+
+/* Log */
+
+.log ol {
+  list-style: none;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding: 1.75rem 0;
+  border-top: 2px solid rgb(241 244 255 / 0.35);
+}
+
+.log q {
+  font: 600 clamp(1.25rem, 2.4vw, 1.9rem)/1.25 Anybody, system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+.log span {
+  grid-column: 2;
+}
+
+/* Ground */
+
+.ground {
+  margin-top: 8rem;
+}
+
+.hills {
+  display: block;
+  width: 100%;
+  height: clamp(7rem, 16vw, 14rem);
+  margin-bottom: -1px;
+}
+
+.far { fill: #4a315a; }
+.near { fill: var(--earth); }
+
+.ground-text {
+  background: var(--earth);
+  padding: 2rem var(--edge) 6rem;
+}
+
+.big-link {
+  font: 700 clamp(1.25rem, 5vw, 3.25rem)/1.2 Anybody, system-ui, sans-serif;
+}
+
+@media (max-width: 56rem) {
+  .draw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .log li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log span {
+    grid-column: 1;
+  }
+
+  .gondola {
+    width: 80%;
+  }
+
+  .crate {
+    padding: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+  }
 }
